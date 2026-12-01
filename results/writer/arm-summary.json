@@ -1,0 +1,29 @@
+{
+ "source": "results/extension/units.jsonl",
+ "units": 48,
+ "capped_uncapped_identical_units": 48,
+ "arms": {
+  "fifo": {
+   "recovered": 0,
+   "median_mean_pending_post": 3883,
+   "median_useful_acks_post": 7.4
+  },
+  "backoff": {
+   "recovered": 0,
+   "median_mean_pending_post": 3356,
+   "median_useful_acks_post": 11.9
+  },
+  "backoff_uncapped": {
+   "recovered": 0,
+   "median_mean_pending_post": 3356,
+   "median_useful_acks_post": 11.9
+  },
+  "priority": {
+   "recovered": 48,
+   "median_mean_pending_post": 109,
+   "median_useful_acks_post": 36.2
+  }
+ },
+ "median_no_shock_tail_pending": 70.65,
+ "median_priority_tail_pending": 70.375
+}

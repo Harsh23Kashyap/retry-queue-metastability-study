@@ -1,0 +1,89 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/rerun-1/pkg/results/extension/units.jsonl": "3894d8c453a384c441fdfd3ce62a43220feb3f2be9566a0b970cec844d21a770",
+  "results/rerun-1/pkg/results/extension/analysis.json": "633eb969e2fe7bee7fabb65e285d454c3b512c778fc9141230c4786662f33eb6"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sealed files unchanged since freeze",
+   "ok": true,
+   "detail": "7 files, changed: []"
+  },
+  {
+   "name": "unit identities (seeds 1..48, no dev seeds, shock from seed, recovered rule, whole-count means)",
+   "ok": true,
+   "detail": "48 units x 4 arms; problems: []"
+  },
+  {
+   "name": "every reported count and statistic recomputed",
+   "ok": true,
+   "detail": "differences: []"
+  },
+  {
+   "name": "floor of 35 FIFO-unsafe units met",
+   "ok": true,
+   "detail": "48 of 48"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap units for seeds 1 and 2",
+   "rejected": true
+  },
+  {
+   "name": "score change: priority mean pending of seed 6 plus 5000",
+   "rejected": true
+  },
+  {
+   "name": "membership change: seed 8 replaced by development seed 9003",
+   "rejected": true
+  },
+  {
+   "name": "membership change: seed 11 dropped",
+   "rejected": true
+  },
+  {
+   "name": "label flip: priority recovered flag of seed 4",
+   "rejected": true
+  },
+  {
+   "name": "label flip: FIFO control of seed 13 marked recovered",
+   "rejected": true
+  },
+  {
+   "name": "reported count change: priority_recovered minus 1",
+   "rejected": true
+  },
+  {
+   "name": "reported endpoint change: latency median plus 1",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "priority_recovered": 48,
+   "fifo_unsafe": 48,
+   "priority_wilson_lower": 0.9258973488472576,
+   "median": -3248.62213740458,
+   "mean": -3229.762397230189,
+   "priority_lower": 48,
+   "priority_higher": 0,
+   "ties": 0,
+   "sign_test_p": 7.105427357601002e-15
+  },
+  "secondary": {
+   "backoff_recovered": 0,
+   "backoff_wilson_lower": 0.0,
+   "backoff_uncapped_recovered": 0,
+   "backoff_uncapped_wilson_lower": 0.0
+  },
+  "mechanism": {
+   "original_share_median": 1.0,
+   "useful_acks_post_median": 36.171826934032126,
+   "passes": true
+  },
+  "supported": true
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-014-prefs"],
+  "steps": [
+    {"name": "pick seed 7", "actions": [{"select": ["#seed", "7"]}], "expect": [{"text": ["#case-title", "Seed 7:"]}]},
+    {"name": "compare FIFO against separate queues", "actions": [{"select": ["#arm-a", "fifo"]}, {"select": ["#arm-b", "priority"]}], "expect": [{"text": ["#compare", "FIFO, fixed retries minus Separate queues"]}]},
+    {"name": "open the reproduction", "actions": [{"click": "#paper-title ~ details summary"}], "expect": [{"visible": "#c7"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

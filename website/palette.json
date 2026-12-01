@@ -1,0 +1,19 @@
+{"pairs": [
+ {"name": "light text on page", "fg": "#1d2126", "bg": "#f6f7f8", "kind": "text"},
+ {"name": "light text on surface", "fg": "#1d2126", "bg": "#ffffff", "kind": "text"},
+ {"name": "light secondary on page", "fg": "#4a525c", "bg": "#f6f7f8", "kind": "text"},
+ {"name": "light secondary on surface", "fg": "#4a525c", "bg": "#ffffff", "kind": "text"},
+ {"name": "light accent text on surface", "fg": "#94605c", "bg": "#ffffff", "kind": "text"},
+ {"name": "light accent text on page", "fg": "#94605c", "bg": "#f6f7f8", "kind": "text"},
+ {"name": "light button text on accent", "fg": "#ffffff", "bg": "#94605c", "kind": "text"},
+ {"name": "light neutral tick on surface", "fg": "#7a828c", "bg": "#ffffff", "kind": "ui"},
+ {"name": "light focus ring on page", "fg": "#94605c", "bg": "#f6f7f8", "kind": "ui"},
+ {"name": "light control border on surface", "fg": "#7a828c", "bg": "#ffffff", "kind": "ui"},
+ {"name": "dark text on page", "fg": "#e8eaed", "bg": "#17191c", "kind": "text"},
+ {"name": "dark text on surface", "fg": "#e8eaed", "bg": "#202327", "kind": "text"},
+ {"name": "dark secondary on surface", "fg": "#b3bac3", "bg": "#202327", "kind": "text"},
+ {"name": "dark accent text on surface", "fg": "#e0b2ac", "bg": "#202327", "kind": "text"},
+ {"name": "dark button text on accent", "fg": "#17191c", "bg": "#e0b2ac", "kind": "text"},
+ {"name": "dark neutral tick on surface", "fg": "#8b939d", "bg": "#202327", "kind": "ui"},
+ {"name": "dark control border on surface", "fg": "#8b939d", "bg": "#202327", "kind": "ui"}
+]}

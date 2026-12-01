@@ -1,0 +1,5 @@
+# Structural tokens only: figure and section numbers, the arXiv id, the license version
+2
+2.3
+2606
+4.0

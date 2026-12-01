@@ -1,0 +1,1980 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Serving originals before retries recovered on 48 of 48 shocks that were unsafe under FIFO (Wilson 95% lower bound 0.926).",
+   "display_values": [
+    "48",
+    "48",
+    "0.926",
+    "95%"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Mean pending after the shock was lower with separate queues than with uncapped exponential backoff on 48 of 48 units; median paired difference -3,249 requests, mean -3,230, sign test p = 7.1e-15.",
+   "display_values": [
+    "48",
+    "48",
+    "-3,249",
+    "-3,230",
+    "7.1e-15"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "FIFO with fixed retries recovered on 0 of 48 units; capped and uncapped exponential backoff each recovered on 0 of 48.",
+   "display_values": [
+    "0",
+    "48",
+    "0",
+    "48"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Median mean pending from shock end to step 299 was 3,883 under FIFO, 3,356 under both backoff arms and 109 under separate queues.",
+   "display_values": [
+    "3,883",
+    "3,356",
+    "109",
+    "299"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Under separate queues the median share of served items that were originals in the 50 steps after the shock was 1.0 (threshold 0.79), and median useful acks per step were 36.2 (threshold 31.5).",
+   "display_values": [
+    "50",
+    "1.0",
+    "0.79",
+    "36.2",
+    "31.5"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Capped and uncapped backoff produced identical outputs on 48 of 48 units, so the latency comparator never recovered and the cause is not investigated.",
+   "display_values": [
+    "48",
+    "48"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "With no shock the reimplemented model gives goodput 35 and pending 70; extra load 5 is safe and extra load 10 is unsafe, with pending 1,425 at step 99.",
+   "display_values": [
+    "35",
+    "70",
+    "5",
+    "10",
+    "1,425",
+    "99"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun reproduced analysis.json and units.jsonl byte for byte, and an independent validator passed 6 of 6 checks and rejected 8 of 8 corruptions.",
+   "display_values": [
+    "6",
+    "6",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Setting: r = 35, s = 40, T = 4, 300 steps, seeds 1 to 48, shock extra load 10 to 40 per step for 8 to 24 steps starting at step 20.",
+   "display_values": [
+    "35",
+    "40",
+    "4",
+    "300",
+    "1",
+    "48",
+    "10",
+    "40",
+    "8",
+    "24",
+    "20"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "seed": 1,
+   "shock": [
+    20,
+    43,
+    32
+   ],
+   "baseline_tail_pending": 67.65,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4261.334630350195,
+     "pending_tail_mean": 7739.95,
+     "recovered": false,
+     "useful_acks_post_mean": 6.8599221789883265,
+     "original_share_50_after_shock": 0.355
+    },
+    "backoff": {
+     "mean_pending_post": 3774.817120622568,
+     "pending_tail_mean": 6637.9,
+     "recovered": false,
+     "useful_acks_post_mean": 11.447470817120623,
+     "original_share_50_after_shock": 0.418
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3774.817120622568,
+     "pending_tail_mean": 6637.9,
+     "recovered": false,
+     "useful_acks_post_mean": 11.447470817120623,
+     "original_share_50_after_shock": 0.418
+    },
+    "priority": {
+     "mean_pending_post": 221.5875486381323,
+     "pending_tail_mean": 73.5,
+     "recovered": true,
+     "useful_acks_post_mean": 37.10894941634241,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "shock": [
+    20,
+    36,
+    33
+   ],
+   "baseline_tail_pending": 69.2,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4025.1969696969695,
+     "pending_tail_mean": 7568.25,
+     "recovered": false,
+     "useful_acks_post_mean": 7.193181818181818,
+     "original_share_50_after_shock": 0.355
+    },
+    "backoff": {
+     "mean_pending_post": 3516.0795454545455,
+     "pending_tail_mean": 6451.75,
+     "recovered": false,
+     "useful_acks_post_mean": 11.651515151515152,
+     "original_share_50_after_shock": 0.418
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3516.0795454545455,
+     "pending_tail_mean": 6451.75,
+     "recovered": false,
+     "useful_acks_post_mean": 11.651515151515152,
+     "original_share_50_after_shock": 0.418
+    },
+    "priority": {
+     "mean_pending_post": 155.79924242424244,
+     "pending_tail_mean": 69.65,
+     "recovered": true,
+     "useful_acks_post_mean": 36.33712121212121,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 3,
+   "shock": [
+    20,
+    29,
+    10
+   ],
+   "baseline_tail_pending": 71.2,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3265.771217712177,
+     "pending_tail_mean": 6905.3,
+     "recovered": false,
+     "useful_acks_post_mean": 9.062730627306273,
+     "original_share_50_after_shock": 0.509
+    },
+    "backoff": {
+     "mean_pending_post": 2782.1734317343175,
+     "pending_tail_mean": 5793.05,
+     "recovered": false,
+     "useful_acks_post_mean": 13.33210332103321,
+     "original_share_50_after_shock": 0.561
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 2782.1734317343175,
+     "pending_tail_mean": 5793.05,
+     "recovered": false,
+     "useful_acks_post_mean": 13.33210332103321,
+     "original_share_50_after_shock": 0.561
+    },
+    "priority": {
+     "mean_pending_post": 72.74907749077491,
+     "pending_tail_mean": 72.05,
+     "recovered": true,
+     "useful_acks_post_mean": 35.39483394833948,
+     "original_share_50_after_shock": 0.9737941176470588
+    }
+   }
+  },
+  {
+   "seed": 4,
+   "shock": [
+    20,
+    42,
+    40
+   ],
+   "baseline_tail_pending": 70.75,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4406.868217054263,
+     "pending_tail_mean": 8000.15,
+     "recovered": false,
+     "useful_acks_post_mean": 6.988372093023256,
+     "original_share_50_after_shock": 0.3885
+    },
+    "backoff": {
+     "mean_pending_post": 3947.751937984496,
+     "pending_tail_mean": 6909,
+     "recovered": false,
+     "useful_acks_post_mean": 11.414728682170542,
+     "original_share_50_after_shock": 0.4615
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3947.751937984496,
+     "pending_tail_mean": 6909,
+     "recovered": false,
+     "useful_acks_post_mean": 11.414728682170542,
+     "original_share_50_after_shock": 0.4615
+    },
+    "priority": {
+     "mean_pending_post": 328.515503875969,
+     "pending_tail_mean": 68,
+     "recovered": true,
+     "useful_acks_post_mean": 38.14728682170543,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 5,
+   "shock": [
+    20,
+    39,
+    13
+   ],
+   "baseline_tail_pending": 74.65,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3743.352490421456,
+     "pending_tail_mean": 7364.2,
+     "recovered": false,
+     "useful_acks_post_mean": 7.620689655172414,
+     "original_share_50_after_shock": 0.349
+    },
+    "backoff": {
+     "mean_pending_post": 3217.72030651341,
+     "pending_tail_mean": 6251.75,
+     "recovered": false,
+     "useful_acks_post_mean": 12.118773946360154,
+     "original_share_50_after_shock": 0.425
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3217.72030651341,
+     "pending_tail_mean": 6251.75,
+     "recovered": false,
+     "useful_acks_post_mean": 12.118773946360154,
+     "original_share_50_after_shock": 0.425
+    },
+    "priority": {
+     "mean_pending_post": 81.95402298850574,
+     "pending_tail_mean": 68.85,
+     "recovered": true,
+     "useful_acks_post_mean": 36.264367816091955,
+     "original_share_50_after_shock": 0.9665
+    }
+   }
+  },
+  {
+   "seed": 6,
+   "shock": [
+    20,
+    37,
+    37
+   ],
+   "baseline_tail_pending": 78,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4079.7490494296576,
+     "pending_tail_mean": 7681.85,
+     "recovered": false,
+     "useful_acks_post_mean": 7.167300380228137,
+     "original_share_50_after_shock": 0.3665
+    },
+    "backoff": {
+     "mean_pending_post": 3564.828897338403,
+     "pending_tail_mean": 6558.4,
+     "recovered": false,
+     "useful_acks_post_mean": 11.680608365019012,
+     "original_share_50_after_shock": 0.4205
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3564.828897338403,
+     "pending_tail_mean": 6558.4,
+     "recovered": false,
+     "useful_acks_post_mean": 11.680608365019012,
+     "original_share_50_after_shock": 0.4205
+    },
+    "priority": {
+     "mean_pending_post": 173.6425855513308,
+     "pending_tail_mean": 70.85,
+     "recovered": true,
+     "useful_acks_post_mean": 36.80228136882129,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 7,
+   "shock": [
+    20,
+    35,
+    20
+   ],
+   "baseline_tail_pending": 75.95,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3701.335849056604,
+     "pending_tail_mean": 7344.1,
+     "recovered": false,
+     "useful_acks_post_mean": 7.479245283018868,
+     "original_share_50_after_shock": 0.3475
+    },
+    "backoff": {
+     "mean_pending_post": 3162.4716981132074,
+     "pending_tail_mean": 6193.7,
+     "recovered": false,
+     "useful_acks_post_mean": 12.030188679245283,
+     "original_share_50_after_shock": 0.416
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3162.4716981132074,
+     "pending_tail_mean": 6193.7,
+     "recovered": false,
+     "useful_acks_post_mean": 12.030188679245283,
+     "original_share_50_after_shock": 0.416
+    },
+    "priority": {
+     "mean_pending_post": 85.33207547169812,
+     "pending_tail_mean": 73.2,
+     "recovered": true,
+     "useful_acks_post_mean": 35.83773584905661,
+     "original_share_50_after_shock": 0.9605
+    }
+   }
+  },
+  {
+   "seed": 8,
+   "shock": [
+    20,
+    31,
+    27
+   ],
+   "baseline_tail_pending": 66.25,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3626.275092936803,
+     "pending_tail_mean": 7209.55,
+     "recovered": false,
+     "useful_acks_post_mean": 7.643122676579925,
+     "original_share_50_after_shock": 0.3565
+    },
+    "backoff": {
+     "mean_pending_post": 3086.7881040892194,
+     "pending_tail_mean": 6060.55,
+     "recovered": false,
+     "useful_acks_post_mean": 12.189591078066915,
+     "original_share_50_after_shock": 0.42
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3086.7881040892194,
+     "pending_tail_mean": 6060.55,
+     "recovered": false,
+     "useful_acks_post_mean": 12.189591078066915,
+     "original_share_50_after_shock": 0.42
+    },
+    "priority": {
+     "mean_pending_post": 82.11524163568774,
+     "pending_tail_mean": 64.95,
+     "recovered": true,
+     "useful_acks_post_mean": 35.204460966542754,
+     "original_share_50_after_shock": 0.9605
+    }
+   }
+  },
+  {
+   "seed": 9,
+   "shock": [
+    20,
+    33,
+    39
+   ],
+   "baseline_tail_pending": 72.8,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3882.9513108614233,
+     "pending_tail_mean": 7480.5,
+     "recovered": false,
+     "useful_acks_post_mean": 7.277153558052435,
+     "original_share_50_after_shock": 0.377
+    },
+    "backoff": {
+     "mean_pending_post": 3356.119850187266,
+     "pending_tail_mean": 6312.95,
+     "recovered": false,
+     "useful_acks_post_mean": 11.749063670411985,
+     "original_share_50_after_shock": 0.433
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3356.119850187266,
+     "pending_tail_mean": 6312.95,
+     "recovered": false,
+     "useful_acks_post_mean": 11.749063670411985,
+     "original_share_50_after_shock": 0.433
+    },
+    "priority": {
+     "mean_pending_post": 136.38202247191012,
+     "pending_tail_mean": 64.5,
+     "recovered": true,
+     "useful_acks_post_mean": 35.91385767790262,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 10,
+   "shock": [
+    20,
+    34,
+    29
+   ],
+   "baseline_tail_pending": 69.9,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3933.7932330827066,
+     "pending_tail_mean": 7488.2,
+     "recovered": false,
+     "useful_acks_post_mean": 7.454887218045113,
+     "original_share_50_after_shock": 0.3485
+    },
+    "backoff": {
+     "mean_pending_post": 3413.2030075187968,
+     "pending_tail_mean": 6378.45,
+     "recovered": false,
+     "useful_acks_post_mean": 11.87593984962406,
+     "original_share_50_after_shock": 0.4135
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3413.2030075187968,
+     "pending_tail_mean": 6378.45,
+     "recovered": false,
+     "useful_acks_post_mean": 11.87593984962406,
+     "original_share_50_after_shock": 0.4135
+    },
+    "priority": {
+     "mean_pending_post": 124.9624060150376,
+     "pending_tail_mean": 72.1,
+     "recovered": true,
+     "useful_acks_post_mean": 36.330827067669176,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 11,
+   "shock": [
+    20,
+    38,
+    23
+   ],
+   "baseline_tail_pending": 64.5,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3878.8320610687024,
+     "pending_tail_mean": 7328.4,
+     "recovered": false,
+     "useful_acks_post_mean": 7.17175572519084,
+     "original_share_50_after_shock": 0.3425
+    },
+    "backoff": {
+     "mean_pending_post": 3356.3167938931297,
+     "pending_tail_mean": 6182.15,
+     "recovered": false,
+     "useful_acks_post_mean": 11.729007633587786,
+     "original_share_50_after_shock": 0.416
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3356.3167938931297,
+     "pending_tail_mean": 6182.15,
+     "recovered": false,
+     "useful_acks_post_mean": 11.729007633587786,
+     "original_share_50_after_shock": 0.416
+    },
+    "priority": {
+     "mean_pending_post": 110.40076335877863,
+     "pending_tail_mean": 71.4,
+     "recovered": true,
+     "useful_acks_post_mean": 35.63358778625954,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 12,
+   "shock": [
+    20,
+    28,
+    11
+   ],
+   "baseline_tail_pending": 73.95,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3380.2757352941176,
+     "pending_tail_mean": 7079.85,
+     "recovered": false,
+     "useful_acks_post_mean": 8.6875,
+     "original_share_50_after_shock": 0.4725
+    },
+    "backoff": {
+     "mean_pending_post": 2877.845588235294,
+     "pending_tail_mean": 5945.5,
+     "recovered": false,
+     "useful_acks_post_mean": 13.091911764705882,
+     "original_share_50_after_shock": 0.5235
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 2877.845588235294,
+     "pending_tail_mean": 5945.5,
+     "recovered": false,
+     "useful_acks_post_mean": 13.091911764705882,
+     "original_share_50_after_shock": 0.5235
+    },
+    "priority": {
+     "mean_pending_post": 73.4779411764706,
+     "pending_tail_mean": 70.6,
+     "recovered": true,
+     "useful_acks_post_mean": 35.5735294117647,
+     "original_share_50_after_shock": 0.9358461538461539
+    }
+   }
+  },
+  {
+   "seed": 13,
+   "shock": [
+    20,
+    37,
+    31
+   ],
+   "baseline_tail_pending": 70.8,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4054.114068441065,
+     "pending_tail_mean": 7649.55,
+     "recovered": false,
+     "useful_acks_post_mean": 7.2889733840304185,
+     "original_share_50_after_shock": 0.3765
+    },
+    "backoff": {
+     "mean_pending_post": 3544.6045627376425,
+     "pending_tail_mean": 6526.35,
+     "recovered": false,
+     "useful_acks_post_mean": 11.70722433460076,
+     "original_share_50_after_shock": 0.418
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3544.6045627376425,
+     "pending_tail_mean": 6526.35,
+     "recovered": false,
+     "useful_acks_post_mean": 11.70722433460076,
+     "original_share_50_after_shock": 0.418
+    },
+    "priority": {
+     "mean_pending_post": 160.16730038022814,
+     "pending_tail_mean": 70.35,
+     "recovered": true,
+     "useful_acks_post_mean": 36.749049429657795,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 14,
+   "shock": [
+    20,
+    41,
+    18
+   ],
+   "baseline_tail_pending": 74.7,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3925.4247104247106,
+     "pending_tail_mean": 7491.7,
+     "recovered": false,
+     "useful_acks_post_mean": 7.474903474903475,
+     "original_share_50_after_shock": 0.3395
+    },
+    "backoff": {
+     "mean_pending_post": 3406.4633204633205,
+     "pending_tail_mean": 6425.65,
+     "recovered": false,
+     "useful_acks_post_mean": 11.833976833976834,
+     "original_share_50_after_shock": 0.4125
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3406.4633204633205,
+     "pending_tail_mean": 6425.65,
+     "recovered": false,
+     "useful_acks_post_mean": 11.833976833976834,
+     "original_share_50_after_shock": 0.4125
+    },
+    "priority": {
+     "mean_pending_post": 108.13899613899613,
+     "pending_tail_mean": 70.2,
+     "recovered": true,
+     "useful_acks_post_mean": 36.7027027027027,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 15,
+   "shock": [
+    20,
+    43,
+    32
+   ],
+   "baseline_tail_pending": 69.7,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4315.23346303502,
+     "pending_tail_mean": 7876.1,
+     "recovered": false,
+     "useful_acks_post_mean": 6.875486381322958,
+     "original_share_50_after_shock": 0.368
+    },
+    "backoff": {
+     "mean_pending_post": 3831.828793774319,
+     "pending_tail_mean": 6739.6,
+     "recovered": false,
+     "useful_acks_post_mean": 11.568093385214008,
+     "original_share_50_after_shock": 0.4335
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3831.828793774319,
+     "pending_tail_mean": 6739.6,
+     "recovered": false,
+     "useful_acks_post_mean": 11.568093385214008,
+     "original_share_50_after_shock": 0.4335
+    },
+    "priority": {
+     "mean_pending_post": 236.98054474708172,
+     "pending_tail_mean": 68.55,
+     "recovered": true,
+     "useful_acks_post_mean": 37.42801556420233,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 16,
+   "shock": [
+    20,
+    29,
+    15
+   ],
+   "baseline_tail_pending": 77.55,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3553.4833948339483,
+     "pending_tail_mean": 7203.75,
+     "recovered": false,
+     "useful_acks_post_mean": 8.250922509225092,
+     "original_share_50_after_shock": 0.409
+    },
+    "backoff": {
+     "mean_pending_post": 3026.191881918819,
+     "pending_tail_mean": 6050.9,
+     "recovered": false,
+     "useful_acks_post_mean": 12.693726937269373,
+     "original_share_50_after_shock": 0.475
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3026.191881918819,
+     "pending_tail_mean": 6050.9,
+     "recovered": false,
+     "useful_acks_post_mean": 12.693726937269373,
+     "original_share_50_after_shock": 0.475
+    },
+    "priority": {
+     "mean_pending_post": 76.82656826568265,
+     "pending_tail_mean": 76.05,
+     "recovered": true,
+     "useful_acks_post_mean": 35.63468634686347,
+     "original_share_50_after_shock": 0.962
+    }
+   }
+  },
+  {
+   "seed": 17,
+   "shock": [
+    20,
+    37,
+    39
+   ],
+   "baseline_tail_pending": 73.3,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4233.779467680608,
+     "pending_tail_mean": 7846.65,
+     "recovered": false,
+     "useful_acks_post_mean": 7.182509505703422,
+     "original_share_50_after_shock": 0.4035
+    },
+    "backoff": {
+     "mean_pending_post": 3741.851711026616,
+     "pending_tail_mean": 6712.95,
+     "recovered": false,
+     "useful_acks_post_mean": 11.695817490494296,
+     "original_share_50_after_shock": 0.441
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3741.851711026616,
+     "pending_tail_mean": 6712.95,
+     "recovered": false,
+     "useful_acks_post_mean": 11.695817490494296,
+     "original_share_50_after_shock": 0.441
+    },
+    "priority": {
+     "mean_pending_post": 252.3384030418251,
+     "pending_tail_mean": 75.7,
+     "recovered": true,
+     "useful_acks_post_mean": 37.56273764258555,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 18,
+   "shock": [
+    20,
+    34,
+    21
+   ],
+   "baseline_tail_pending": 72.6,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3742.1090225563908,
+     "pending_tail_mean": 7282.45,
+     "recovered": false,
+     "useful_acks_post_mean": 7.406015037593985,
+     "original_share_50_after_shock": 0.349
+    },
+    "backoff": {
+     "mean_pending_post": 3186.533834586466,
+     "pending_tail_mean": 6118.55,
+     "recovered": false,
+     "useful_acks_post_mean": 11.966165413533835,
+     "original_share_50_after_shock": 0.4035
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3186.533834586466,
+     "pending_tail_mean": 6118.55,
+     "recovered": false,
+     "useful_acks_post_mean": 11.966165413533835,
+     "original_share_50_after_shock": 0.4035
+    },
+    "priority": {
+     "mean_pending_post": 88.62406015037594,
+     "pending_tail_mean": 69.35,
+     "recovered": true,
+     "useful_acks_post_mean": 35.409774436090224,
+     "original_share_50_after_shock": 0.974
+    }
+   }
+  },
+  {
+   "seed": 19,
+   "shock": [
+    20,
+    28,
+    35
+   ],
+   "baseline_tail_pending": 68.55,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3773.985294117647,
+     "pending_tail_mean": 7494,
+     "recovered": false,
+     "useful_acks_post_mean": 7.665441176470588,
+     "original_share_50_after_shock": 0.392
+    },
+    "backoff": {
+     "mean_pending_post": 3219.0220588235293,
+     "pending_tail_mean": 6260.5,
+     "recovered": false,
+     "useful_acks_post_mean": 12.444852941176471,
+     "original_share_50_after_shock": 0.4455
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3219.0220588235293,
+     "pending_tail_mean": 6260.5,
+     "recovered": false,
+     "useful_acks_post_mean": 12.444852941176471,
+     "original_share_50_after_shock": 0.4455
+    },
+    "priority": {
+     "mean_pending_post": 95.4779411764706,
+     "pending_tail_mean": 70.25,
+     "recovered": true,
+     "useful_acks_post_mean": 36.033088235294116,
+     "original_share_50_after_shock": 0.9905
+    }
+   }
+  },
+  {
+   "seed": 20,
+   "shock": [
+    20,
+    43,
+    37
+   ],
+   "baseline_tail_pending": 69.7,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4369.552529182879,
+     "pending_tail_mean": 7857.4,
+     "recovered": false,
+     "useful_acks_post_mean": 7.054474708171206,
+     "original_share_50_after_shock": 0.375
+    },
+    "backoff": {
+     "mean_pending_post": 3885.661478599222,
+     "pending_tail_mean": 6780,
+     "recovered": false,
+     "useful_acks_post_mean": 11.536964980544747,
+     "original_share_50_after_shock": 0.4355
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3885.661478599222,
+     "pending_tail_mean": 6780,
+     "recovered": false,
+     "useful_acks_post_mean": 11.536964980544747,
+     "original_share_50_after_shock": 0.4355
+    },
+    "priority": {
+     "mean_pending_post": 286.47081712062254,
+     "pending_tail_mean": 66.75,
+     "recovered": true,
+     "useful_acks_post_mean": 37.5875486381323,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 21,
+   "shock": [
+    20,
+    29,
+    34
+   ],
+   "baseline_tail_pending": 75.75,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3741.8154981549815,
+     "pending_tail_mean": 7423.85,
+     "recovered": false,
+     "useful_acks_post_mean": 7.594095940959409,
+     "original_share_50_after_shock": 0.3675
+    },
+    "backoff": {
+     "mean_pending_post": 3203.9741697416976,
+     "pending_tail_mean": 6256.7,
+     "recovered": false,
+     "useful_acks_post_mean": 12.059040590405903,
+     "original_share_50_after_shock": 0.424
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3203.9741697416976,
+     "pending_tail_mean": 6256.7,
+     "recovered": false,
+     "useful_acks_post_mean": 12.059040590405903,
+     "original_share_50_after_shock": 0.424
+    },
+    "priority": {
+     "mean_pending_post": 107.07749077490774,
+     "pending_tail_mean": 71.6,
+     "recovered": true,
+     "useful_acks_post_mean": 35.78228782287823,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 22,
+   "shock": [
+    20,
+    32,
+    25
+   ],
+   "baseline_tail_pending": 66.1,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3802.6082089552237,
+     "pending_tail_mean": 7479.5,
+     "recovered": false,
+     "useful_acks_post_mean": 7.57089552238806,
+     "original_share_50_after_shock": 0.35
+    },
+    "backoff": {
+     "mean_pending_post": 3267.7985074626868,
+     "pending_tail_mean": 6351.6,
+     "recovered": false,
+     "useful_acks_post_mean": 12.003731343283581,
+     "original_share_50_after_shock": 0.40950000000000003
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3267.7985074626868,
+     "pending_tail_mean": 6351.6,
+     "recovered": false,
+     "useful_acks_post_mean": 12.003731343283581,
+     "original_share_50_after_shock": 0.40950000000000003
+    },
+    "priority": {
+     "mean_pending_post": 90.74626865671642,
+     "pending_tail_mean": 64.7,
+     "recovered": true,
+     "useful_acks_post_mean": 36.16044776119403,
+     "original_share_50_after_shock": 0.9945
+    }
+   }
+  },
+  {
+   "seed": 23,
+   "shock": [
+    20,
+    37,
+    33
+   ],
+   "baseline_tail_pending": 69.5,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4070.6501901140687,
+     "pending_tail_mean": 7629.25,
+     "recovered": false,
+     "useful_acks_post_mean": 7.247148288973384,
+     "original_share_50_after_shock": 0.3485
+    },
+    "backoff": {
+     "mean_pending_post": 3542.638783269962,
+     "pending_tail_mean": 6478.55,
+     "recovered": false,
+     "useful_acks_post_mean": 11.79467680608365,
+     "original_share_50_after_shock": 0.4035
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3542.638783269962,
+     "pending_tail_mean": 6478.55,
+     "recovered": false,
+     "useful_acks_post_mean": 11.79467680608365,
+     "original_share_50_after_shock": 0.4035
+    },
+    "priority": {
+     "mean_pending_post": 147.81749049429658,
+     "pending_tail_mean": 67.5,
+     "recovered": true,
+     "useful_acks_post_mean": 36.57414448669201,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 24,
+   "shock": [
+    20,
+    42,
+    29
+   ],
+   "baseline_tail_pending": 71.05,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4191.926356589147,
+     "pending_tail_mean": 7588.25,
+     "recovered": false,
+     "useful_acks_post_mean": 7.1976744186046515,
+     "original_share_50_after_shock": 0.3795
+    },
+    "backoff": {
+     "mean_pending_post": 3696.7403100775196,
+     "pending_tail_mean": 6490.9,
+     "recovered": false,
+     "useful_acks_post_mean": 11.627906976744185,
+     "original_share_50_after_shock": 0.4375
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3696.7403100775196,
+     "pending_tail_mean": 6490.9,
+     "recovered": false,
+     "useful_acks_post_mean": 11.627906976744185,
+     "original_share_50_after_shock": 0.4375
+    },
+    "priority": {
+     "mean_pending_post": 236.41860465116278,
+     "pending_tail_mean": 69.55,
+     "recovered": true,
+     "useful_acks_post_mean": 36.60852713178294,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 25,
+   "shock": [
+    20,
+    32,
+    23
+   ],
+   "baseline_tail_pending": 77.4,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3767.055970149254,
+     "pending_tail_mean": 7442,
+     "recovered": false,
+     "useful_acks_post_mean": 7.492537313432836,
+     "original_share_50_after_shock": 0.3705
+    },
+    "backoff": {
+     "mean_pending_post": 3217.7985074626868,
+     "pending_tail_mean": 6226.7,
+     "recovered": false,
+     "useful_acks_post_mean": 12.227611940298507,
+     "original_share_50_after_shock": 0.4365
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3217.7985074626868,
+     "pending_tail_mean": 6226.7,
+     "recovered": false,
+     "useful_acks_post_mean": 12.227611940298507,
+     "original_share_50_after_shock": 0.4365
+    },
+    "priority": {
+     "mean_pending_post": 90.42537313432835,
+     "pending_tail_mean": 72.75,
+     "recovered": true,
+     "useful_acks_post_mean": 36.082089552238806,
+     "original_share_50_after_shock": 0.976
+    }
+   }
+  },
+  {
+   "seed": 26,
+   "shock": [
+    20,
+    33,
+    40
+   ],
+   "baseline_tail_pending": 75.1,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4043.50936329588,
+     "pending_tail_mean": 7686.6,
+     "recovered": false,
+     "useful_acks_post_mean": 7.430711610486892,
+     "original_share_50_after_shock": 0.3595
+    },
+    "backoff": {
+     "mean_pending_post": 3537.1423220973784,
+     "pending_tail_mean": 6570.75,
+     "recovered": false,
+     "useful_acks_post_mean": 11.760299625468164,
+     "original_share_50_after_shock": 0.408
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3537.1423220973784,
+     "pending_tail_mean": 6570.75,
+     "recovered": false,
+     "useful_acks_post_mean": 11.760299625468164,
+     "original_share_50_after_shock": 0.408
+    },
+    "priority": {
+     "mean_pending_post": 160.56554307116104,
+     "pending_tail_mean": 70.4,
+     "recovered": true,
+     "useful_acks_post_mean": 36.86142322097378,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 27,
+   "shock": [
+    20,
+    31,
+    40
+   ],
+   "baseline_tail_pending": 67.8,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4036.2304832713753,
+     "pending_tail_mean": 7746.55,
+     "recovered": false,
+     "useful_acks_post_mean": 7.360594795539034,
+     "original_share_50_after_shock": 0.354
+    },
+    "backoff": {
+     "mean_pending_post": 3510.174721189591,
+     "pending_tail_mean": 6590.05,
+     "recovered": false,
+     "useful_acks_post_mean": 11.817843866171003,
+     "original_share_50_after_shock": 0.4035
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3510.174721189591,
+     "pending_tail_mean": 6590.05,
+     "recovered": false,
+     "useful_acks_post_mean": 11.817843866171003,
+     "original_share_50_after_shock": 0.4035
+    },
+    "priority": {
+     "mean_pending_post": 145.0371747211896,
+     "pending_tail_mean": 73.3,
+     "recovered": true,
+     "useful_acks_post_mean": 36.99256505576208,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 28,
+   "shock": [
+    20,
+    35,
+    19
+   ],
+   "baseline_tail_pending": 70.1,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3795.566037735849,
+     "pending_tail_mean": 7327.05,
+     "recovered": false,
+     "useful_acks_post_mean": 7.350943396226415,
+     "original_share_50_after_shock": 0.34450000000000003
+    },
+    "backoff": {
+     "mean_pending_post": 3262.335849056604,
+     "pending_tail_mean": 6191.9,
+     "recovered": false,
+     "useful_acks_post_mean": 11.947169811320755,
+     "original_share_50_after_shock": 0.42
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3262.335849056604,
+     "pending_tail_mean": 6191.9,
+     "recovered": false,
+     "useful_acks_post_mean": 11.947169811320755,
+     "original_share_50_after_shock": 0.42
+    },
+    "priority": {
+     "mean_pending_post": 92.28301886792453,
+     "pending_tail_mean": 67.65,
+     "recovered": true,
+     "useful_acks_post_mean": 35.56981132075472,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 29,
+   "shock": [
+    20,
+    28,
+    18
+   ],
+   "baseline_tail_pending": 70.8,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3451.580882352941,
+     "pending_tail_mean": 7138.45,
+     "recovered": false,
+     "useful_acks_post_mean": 8.308823529411764,
+     "original_share_50_after_shock": 0.4415
+    },
+    "backoff": {
+     "mean_pending_post": 2913.672794117647,
+     "pending_tail_mean": 5953.75,
+     "recovered": false,
+     "useful_acks_post_mean": 12.779411764705882,
+     "original_share_50_after_shock": 0.498
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 2913.672794117647,
+     "pending_tail_mean": 5953.75,
+     "recovered": false,
+     "useful_acks_post_mean": 12.779411764705882,
+     "original_share_50_after_shock": 0.498
+    },
+    "priority": {
+     "mean_pending_post": 75.47058823529412,
+     "pending_tail_mean": 69.75,
+     "recovered": true,
+     "useful_acks_post_mean": 35.330882352941174,
+     "original_share_50_after_shock": 0.9205
+    }
+   }
+  },
+  {
+   "seed": 30,
+   "shock": [
+    20,
+    28,
+    31
+   ],
+   "baseline_tail_pending": 67.65,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3624.801470588235,
+     "pending_tail_mean": 7202.5,
+     "recovered": false,
+     "useful_acks_post_mean": 7.919117647058823,
+     "original_share_50_after_shock": 0.402
+    },
+    "backoff": {
+     "mean_pending_post": 3099.4926470588234,
+     "pending_tail_mean": 6056.15,
+     "recovered": false,
+     "useful_acks_post_mean": 12.338235294117647,
+     "original_share_50_after_shock": 0.4535
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3099.4926470588234,
+     "pending_tail_mean": 6056.15,
+     "recovered": false,
+     "useful_acks_post_mean": 12.338235294117647,
+     "original_share_50_after_shock": 0.4535
+    },
+    "priority": {
+     "mean_pending_post": 88.73161764705883,
+     "pending_tail_mean": 70.2,
+     "recovered": true,
+     "useful_acks_post_mean": 35.18014705882353,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 31,
+   "shock": [
+    20,
+    34,
+    40
+   ],
+   "baseline_tail_pending": 69.5,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4171.883458646616,
+     "pending_tail_mean": 7832.05,
+     "recovered": false,
+     "useful_acks_post_mean": 7.383458646616542,
+     "original_share_50_after_shock": 0.384
+    },
+    "backoff": {
+     "mean_pending_post": 3670.842105263158,
+     "pending_tail_mean": 6715.85,
+     "recovered": false,
+     "useful_acks_post_mean": 11.718045112781954,
+     "original_share_50_after_shock": 0.4375
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3670.842105263158,
+     "pending_tail_mean": 6715.85,
+     "recovered": false,
+     "useful_acks_post_mean": 11.718045112781954,
+     "original_share_50_after_shock": 0.4375
+    },
+    "priority": {
+     "mean_pending_post": 202.96616541353384,
+     "pending_tail_mean": 73.75,
+     "recovered": true,
+     "useful_acks_post_mean": 37.402255639097746,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 32,
+   "shock": [
+    20,
+    34,
+    29
+   ],
+   "baseline_tail_pending": 67.5,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3910.0751879699246,
+     "pending_tail_mean": 7457.6,
+     "recovered": false,
+     "useful_acks_post_mean": 7.402255639097745,
+     "original_share_50_after_shock": 0.3555
+    },
+    "backoff": {
+     "mean_pending_post": 3377.3684210526317,
+     "pending_tail_mean": 6315.85,
+     "recovered": false,
+     "useful_acks_post_mean": 11.87218045112782,
+     "original_share_50_after_shock": 0.4045
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3377.3684210526317,
+     "pending_tail_mean": 6315.85,
+     "recovered": false,
+     "useful_acks_post_mean": 11.87218045112782,
+     "original_share_50_after_shock": 0.4045
+    },
+    "priority": {
+     "mean_pending_post": 116.03383458646617,
+     "pending_tail_mean": 70.1,
+     "recovered": true,
+     "useful_acks_post_mean": 36.02255639097744,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 33,
+   "shock": [
+    20,
+    36,
+    27
+   ],
+   "baseline_tail_pending": 66.35,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3911.878787878788,
+     "pending_tail_mean": 7346.2,
+     "recovered": false,
+     "useful_acks_post_mean": 7.193181818181818,
+     "original_share_50_after_shock": 0.3485
+    },
+    "backoff": {
+     "mean_pending_post": 3386.719696969697,
+     "pending_tail_mean": 6192.1,
+     "recovered": false,
+     "useful_acks_post_mean": 11.753787878787879,
+     "original_share_50_after_shock": 0.409
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3386.719696969697,
+     "pending_tail_mean": 6192.1,
+     "recovered": false,
+     "useful_acks_post_mean": 11.753787878787879,
+     "original_share_50_after_shock": 0.409
+    },
+    "priority": {
+     "mean_pending_post": 126.84848484848484,
+     "pending_tail_mean": 71.15,
+     "recovered": true,
+     "useful_acks_post_mean": 35.56060606060606,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 34,
+   "shock": [
+    20,
+    37,
+    37
+   ],
+   "baseline_tail_pending": 66,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4109.38783269962,
+     "pending_tail_mean": 7642.65,
+     "recovered": false,
+     "useful_acks_post_mean": 7.212927756653992,
+     "original_share_50_after_shock": 0.3895
+    },
+    "backoff": {
+     "mean_pending_post": 3599.0152091254754,
+     "pending_tail_mean": 6521.3,
+     "recovered": false,
+     "useful_acks_post_mean": 11.67680608365019,
+     "original_share_50_after_shock": 0.414
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3599.0152091254754,
+     "pending_tail_mean": 6521.3,
+     "recovered": false,
+     "useful_acks_post_mean": 11.67680608365019,
+     "original_share_50_after_shock": 0.414
+    },
+    "priority": {
+     "mean_pending_post": 180.63878326996198,
+     "pending_tail_mean": 70.9,
+     "recovered": true,
+     "useful_acks_post_mean": 36.60456273764259,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 35,
+   "shock": [
+    20,
+    43,
+    19
+   ],
+   "baseline_tail_pending": 71.8,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3876.2529182879375,
+     "pending_tail_mean": 7361.65,
+     "recovered": false,
+     "useful_acks_post_mean": 7.167315175097277,
+     "original_share_50_after_shock": 0.34500000000000003
+    },
+    "backoff": {
+     "mean_pending_post": 3332.2217898832687,
+     "pending_tail_mean": 6218.8,
+     "recovered": false,
+     "useful_acks_post_mean": 11.906614785992218,
+     "original_share_50_after_shock": 0.4025
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3332.2217898832687,
+     "pending_tail_mean": 6218.8,
+     "recovered": false,
+     "useful_acks_post_mean": 11.906614785992218,
+     "original_share_50_after_shock": 0.4025
+    },
+    "priority": {
+     "mean_pending_post": 101.52140077821012,
+     "pending_tail_mean": 72.3,
+     "recovered": true,
+     "useful_acks_post_mean": 36.05836575875487,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 36,
+   "shock": [
+    20,
+    30,
+    37
+   ],
+   "baseline_tail_pending": 70.45,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3694.8814814814814,
+     "pending_tail_mean": 7299.7,
+     "recovered": false,
+     "useful_acks_post_mean": 7.514814814814815,
+     "original_share_50_after_shock": 0.353
+    },
+    "backoff": {
+     "mean_pending_post": 3168.4148148148147,
+     "pending_tail_mean": 6139.1,
+     "recovered": false,
+     "useful_acks_post_mean": 11.996296296296297,
+     "original_share_50_after_shock": 0.4155
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3168.4148148148147,
+     "pending_tail_mean": 6139.1,
+     "recovered": false,
+     "useful_acks_post_mean": 11.996296296296297,
+     "original_share_50_after_shock": 0.4155
+    },
+    "priority": {
+     "mean_pending_post": 97.57037037037037,
+     "pending_tail_mean": 66,
+     "recovered": true,
+     "useful_acks_post_mean": 35.337037037037035,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 37,
+   "shock": [
+    20,
+    32,
+    20
+   ],
+   "baseline_tail_pending": 68.75,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3816.1828358208954,
+     "pending_tail_mean": 7483.9,
+     "recovered": false,
+     "useful_acks_post_mean": 7.574626865671642,
+     "original_share_50_after_shock": 0.371
+    },
+    "backoff": {
+     "mean_pending_post": 3271.570895522388,
+     "pending_tail_mean": 6315.3,
+     "recovered": false,
+     "useful_acks_post_mean": 12.208955223880597,
+     "original_share_50_after_shock": 0.4215
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3271.570895522388,
+     "pending_tail_mean": 6315.3,
+     "recovered": false,
+     "useful_acks_post_mean": 12.208955223880597,
+     "original_share_50_after_shock": 0.4215
+    },
+    "priority": {
+     "mean_pending_post": 87.48507462686567,
+     "pending_tail_mean": 66.95,
+     "recovered": true,
+     "useful_acks_post_mean": 36.223880597014926,
+     "original_share_50_after_shock": 0.984
+    }
+   }
+  },
+  {
+   "seed": 38,
+   "shock": [
+    20,
+    28,
+    39
+   ],
+   "baseline_tail_pending": 72.25,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3761.823529411765,
+     "pending_tail_mean": 7413.8,
+     "recovered": false,
+     "useful_acks_post_mean": 7.613970588235294,
+     "original_share_50_after_shock": 0.374
+    },
+    "backoff": {
+     "mean_pending_post": 3222.8529411764707,
+     "pending_tail_mean": 6233.7,
+     "recovered": false,
+     "useful_acks_post_mean": 12.154411764705882,
+     "original_share_50_after_shock": 0.423
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3222.8529411764707,
+     "pending_tail_mean": 6233.7,
+     "recovered": false,
+     "useful_acks_post_mean": 12.154411764705882,
+     "original_share_50_after_shock": 0.423
+    },
+    "priority": {
+     "mean_pending_post": 105.70588235294117,
+     "pending_tail_mean": 70.05,
+     "recovered": true,
+     "useful_acks_post_mean": 35.67279411764706,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 39,
+   "shock": [
+    20,
+    31,
+    30
+   ],
+   "baseline_tail_pending": 70.55,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3766.542750929368,
+     "pending_tail_mean": 7415.7,
+     "recovered": false,
+     "useful_acks_post_mean": 7.442379182156134,
+     "original_share_50_after_shock": 0.3345
+    },
+    "backoff": {
+     "mean_pending_post": 3219.631970260223,
+     "pending_tail_mean": 6246.55,
+     "recovered": false,
+     "useful_acks_post_mean": 12.085501858736059,
+     "original_share_50_after_shock": 0.4045
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3219.631970260223,
+     "pending_tail_mean": 6246.55,
+     "recovered": false,
+     "useful_acks_post_mean": 12.085501858736059,
+     "original_share_50_after_shock": 0.4045
+    },
+    "priority": {
+     "mean_pending_post": 89.89591078066914,
+     "pending_tail_mean": 65.5,
+     "recovered": true,
+     "useful_acks_post_mean": 35.77695167286245,
+     "original_share_50_after_shock": 0.9865
+    }
+   }
+  },
+  {
+   "seed": 40,
+   "shock": [
+    20,
+    39,
+    13
+   ],
+   "baseline_tail_pending": 69.55,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3527.394636015326,
+     "pending_tail_mean": 6974.45,
+     "recovered": false,
+     "useful_acks_post_mean": 7.789272030651341,
+     "original_share_50_after_shock": 0.3705
+    },
+    "backoff": {
+     "mean_pending_post": 3008.1417624521073,
+     "pending_tail_mean": 5853.05,
+     "recovered": false,
+     "useful_acks_post_mean": 12.245210727969349,
+     "original_share_50_after_shock": 0.44
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3008.1417624521073,
+     "pending_tail_mean": 5853.05,
+     "recovered": false,
+     "useful_acks_post_mean": 12.245210727969349,
+     "original_share_50_after_shock": 0.44
+    },
+    "priority": {
+     "mean_pending_post": 80.0919540229885,
+     "pending_tail_mean": 72.1,
+     "recovered": true,
+     "useful_acks_post_mean": 35.195402298850574,
+     "original_share_50_after_shock": 0.9425
+    }
+   }
+  },
+  {
+   "seed": 41,
+   "shock": [
+    20,
+    37,
+    28
+   ],
+   "baseline_tail_pending": 71.65,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4048.186311787072,
+     "pending_tail_mean": 7682.3,
+     "recovered": false,
+     "useful_acks_post_mean": 7.269961977186312,
+     "original_share_50_after_shock": 0.34800000000000003
+    },
+    "backoff": {
+     "mean_pending_post": 3525.4068441064637,
+     "pending_tail_mean": 6562,
+     "recovered": false,
+     "useful_acks_post_mean": 11.699619771863118,
+     "original_share_50_after_shock": 0.409
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3525.4068441064637,
+     "pending_tail_mean": 6562,
+     "recovered": false,
+     "useful_acks_post_mean": 11.699619771863118,
+     "original_share_50_after_shock": 0.409
+    },
+    "priority": {
+     "mean_pending_post": 131.32319391634982,
+     "pending_tail_mean": 66.15,
+     "recovered": true,
+     "useful_acks_post_mean": 36.756653992395435,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 42,
+   "shock": [
+    20,
+    29,
+    16
+   ],
+   "baseline_tail_pending": 70.45,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3644.512915129151,
+     "pending_tail_mean": 7307.25,
+     "recovered": false,
+     "useful_acks_post_mean": 7.837638376383764,
+     "original_share_50_after_shock": 0.3885
+    },
+    "backoff": {
+     "mean_pending_post": 3105.4649446494464,
+     "pending_tail_mean": 6137.85,
+     "recovered": false,
+     "useful_acks_post_mean": 12.265682656826568,
+     "original_share_50_after_shock": 0.445
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3105.4649446494464,
+     "pending_tail_mean": 6137.85,
+     "recovered": false,
+     "useful_acks_post_mean": 12.265682656826568,
+     "original_share_50_after_shock": 0.445
+    },
+    "priority": {
+     "mean_pending_post": 80.25830258302582,
+     "pending_tail_mean": 70.6,
+     "recovered": true,
+     "useful_acks_post_mean": 35.56088560885609,
+     "original_share_50_after_shock": 0.9485
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "shock": [
+    20,
+    44,
+    18
+   ],
+   "baseline_tail_pending": 78.6,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4034.4453125,
+     "pending_tail_mean": 7577.8,
+     "recovered": false,
+     "useful_acks_post_mean": 7.39453125,
+     "original_share_50_after_shock": 0.346
+    },
+    "backoff": {
+     "mean_pending_post": 3499.6953125,
+     "pending_tail_mean": 6503.5,
+     "recovered": false,
+     "useful_acks_post_mean": 11.68359375,
+     "original_share_50_after_shock": 0.412
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3499.6953125,
+     "pending_tail_mean": 6503.5,
+     "recovered": false,
+     "useful_acks_post_mean": 11.68359375,
+     "original_share_50_after_shock": 0.412
+    },
+    "priority": {
+     "mean_pending_post": 129.4296875,
+     "pending_tail_mean": 76.2,
+     "recovered": true,
+     "useful_acks_post_mean": 37.0390625,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 44,
+   "shock": [
+    20,
+    33,
+    34
+   ],
+   "baseline_tail_pending": 72.65,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3932.8052434456927,
+     "pending_tail_mean": 7634.05,
+     "recovered": false,
+     "useful_acks_post_mean": 7.149812734082397,
+     "original_share_50_after_shock": 0.363
+    },
+    "backoff": {
+     "mean_pending_post": 3392.1947565543073,
+     "pending_tail_mean": 6452.25,
+     "recovered": false,
+     "useful_acks_post_mean": 11.752808988764045,
+     "original_share_50_after_shock": 0.4105
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3392.1947565543073,
+     "pending_tail_mean": 6452.25,
+     "recovered": false,
+     "useful_acks_post_mean": 11.752808988764045,
+     "original_share_50_after_shock": 0.4105
+    },
+    "priority": {
+     "mean_pending_post": 114.32209737827715,
+     "pending_tail_mean": 71.05,
+     "recovered": true,
+     "useful_acks_post_mean": 36.48689138576779,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 45,
+   "shock": [
+    20,
+    38,
+    19
+   ],
+   "baseline_tail_pending": 69.7,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3882.793893129771,
+     "pending_tail_mean": 7441.45,
+     "recovered": false,
+     "useful_acks_post_mean": 7.316793893129771,
+     "original_share_50_after_shock": 0.348
+    },
+    "backoff": {
+     "mean_pending_post": 3345.797709923664,
+     "pending_tail_mean": 6276.15,
+     "recovered": false,
+     "useful_acks_post_mean": 12.061068702290076,
+     "original_share_50_after_shock": 0.40900000000000003
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3345.797709923664,
+     "pending_tail_mean": 6276.15,
+     "recovered": false,
+     "useful_acks_post_mean": 12.061068702290076,
+     "original_share_50_after_shock": 0.40900000000000003
+    },
+    "priority": {
+     "mean_pending_post": 94.46946564885496,
+     "pending_tail_mean": 73.2,
+     "recovered": true,
+     "useful_acks_post_mean": 36.18320610687023,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 46,
+   "shock": [
+    20,
+    31,
+    18
+   ],
+   "baseline_tail_pending": 72.1,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3595.3234200743495,
+     "pending_tail_mean": 7331.85,
+     "recovered": false,
+     "useful_acks_post_mean": 7.79182156133829,
+     "original_share_50_after_shock": 0.3775
+    },
+    "backoff": {
+     "mean_pending_post": 3054.531598513011,
+     "pending_tail_mean": 6160.1,
+     "recovered": false,
+     "useful_acks_post_mean": 12.438661710037175,
+     "original_share_50_after_shock": 0.4445
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3054.531598513011,
+     "pending_tail_mean": 6160.1,
+     "recovered": false,
+     "useful_acks_post_mean": 12.438661710037175,
+     "original_share_50_after_shock": 0.4445
+    },
+    "priority": {
+     "mean_pending_post": 77.94423791821562,
+     "pending_tail_mean": 73.7,
+     "recovered": true,
+     "useful_acks_post_mean": 35.94795539033457,
+     "original_share_50_after_shock": 0.9255
+    }
+   }
+  },
+  {
+   "seed": 47,
+   "shock": [
+    20,
+    42,
+    18
+   ],
+   "baseline_tail_pending": 78.6,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 3934.8527131782944,
+     "pending_tail_mean": 7473.95,
+     "recovered": false,
+     "useful_acks_post_mean": 7.217054263565892,
+     "original_share_50_after_shock": 0.34
+    },
+    "backoff": {
+     "mean_pending_post": 3400.8720930232557,
+     "pending_tail_mean": 6346.9,
+     "recovered": false,
+     "useful_acks_post_mean": 11.744186046511627,
+     "original_share_50_after_shock": 0.399
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3400.8720930232557,
+     "pending_tail_mean": 6346.9,
+     "recovered": false,
+     "useful_acks_post_mean": 11.744186046511627,
+     "original_share_50_after_shock": 0.399
+    },
+    "priority": {
+     "mean_pending_post": 110.55038759689923,
+     "pending_tail_mean": 78.35,
+     "recovered": true,
+     "useful_acks_post_mean": 36.36046511627907,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  },
+  {
+   "seed": 48,
+   "shock": [
+    20,
+    35,
+    30
+   ],
+   "baseline_tail_pending": 64.15,
+   "arms": {
+    "fifo": {
+     "mean_pending_post": 4097.162264150943,
+     "pending_tail_mean": 7679.7,
+     "recovered": false,
+     "useful_acks_post_mean": 7.2981132075471695,
+     "original_share_50_after_shock": 0.369
+    },
+    "backoff": {
+     "mean_pending_post": 3570.3622641509432,
+     "pending_tail_mean": 6544.65,
+     "recovered": false,
+     "useful_acks_post_mean": 11.781132075471698,
+     "original_share_50_after_shock": 0.4185
+    },
+    "backoff_uncapped": {
+     "mean_pending_post": 3570.3622641509432,
+     "pending_tail_mean": 6544.65,
+     "recovered": false,
+     "useful_acks_post_mean": 11.781132075471698,
+     "original_share_50_after_shock": 0.4185
+    },
+    "priority": {
+     "mean_pending_post": 158.9811320754717,
+     "pending_tail_mean": 67.75,
+     "recovered": true,
+     "useful_acks_post_mean": 36.93584905660377,
+     "original_share_50_after_shock": 1.0
+    }
+   }
+  }
+ ],
+ "data_sha256": "05720e7fbdefb793eedcad5a0f3dc8df472a739dcf5952db45dcde083ff0d9fc"
+}

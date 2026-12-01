@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Retry storms in a reimplemented model: separate queues against backoff</title>
+  <meta name="description" content="An independent reimplementation of the retry-storm model from Characterizing Metastable Faults and Failures, with an extension that compares separate queues against exponential backoff on 48 FIFO-unsafe shocks.">
+  <script type="module" crossorigin src="/retry-queue-metastability-study/assets/main-BAmzBbXx.js"></script>
+  <link rel="stylesheet" crossorigin href="/retry-queue-metastability-study/assets/main-DB9gRNoM.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of one model from arXiv 2606.00942v2</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <h1 id="question">After a load spike ends, does serving originals before retries clear the backlog that FIFO cannot?</h1>
+          <h2 class="setting">Extension finding: 48 FIFO-unsafe shocks at r = 35, s = 40, T = 4</h2>
+          <p class="finding" id="finding"></p>
+          <p class="control" id="control"></p>
+          <p class="actions"><a class="button" href="#bench">Pick a shock and compare policies</a></p>
+        </div>
+        <aside class="saved card" aria-labelledby="saved-title">
+          <h2 id="saved-title">Saved example</h2>
+          <div id="saved"></div>
+        </aside>
+      </section>
+
+      <section class="ladder card" aria-labelledby="ladder-title">
+        <h2 id="ladder-title">Extension: mean pending after the shock, 48 shocks per policy (r = 35, s = 40, T = 4)</h2>
+        <p class="note">Each tick is one shock, placed at its mean pending requests from shock end to step 299, on a log axis. The highlighted tick is the shock selected in the case bench.</p>
+        <div class="scroll-region" role="region" aria-label="Backlog ladder chart" tabindex="0">
+          <svg id="chart" role="img" aria-labelledby="chart-desc" viewBox="0 0 760 252"></svg>
+        </div>
+        <p id="chart-desc" class="note"></p>
+      </section>
+
+      <div class="halves">
+        <section class="half card" aria-labelledby="paper-title">
+          <h2 id="paper-title">The paper</h2>
+          <p>Farahbakhsh, Lu, Alvisi, Haeberlen and Van Renesse study metastable failures: a system that stays broken after the trigger that broke it is gone. Their Figure 1 is a small model of a retry storm. Clients send r new requests per step. A server finishes s items per step from one FIFO queue. A retrier resends any request that has no ack after T steps, and it never gives up.</p>
+          <p>When a shock adds extra load for a while, retries join the queue behind originals. If the queue grows long enough, most of the server's work goes to retries of requests that will time out again, and the backlog never drains. The paper shows this with three runs in Figure 2, and in Section 2.3 it states two remedies in words: exponential backoff, and serving original requests before retries. It gives no run or number for either remedy.</p>
+          <details>
+            <summary>Reproduction: no shock, extra load 5 and extra load 10 at r = 35, s = 40, T = 4</summary>
+            <p id="c7"></p>
+            <p>We wrote the model again in plain Python from the paper's listing, because no code was released. We had to choose three things the paper leaves open: a one-step delay each way, an ack that carries the request id, and goodput counted as acks that remove a pending request. Our runs match the order and shape of Figure 2 (no shock and the safe shock stay bounded, the unsafe shock grows without bound), not its exact values, since the paper does not state its shock size. Label: actual local execution, within the tolerance written before the run.</p>
+          </details>
+        </section>
+
+        <section class="half card" aria-labelledby="ours-title">
+          <h2 id="ours-title">Our extension</h2>
+          <p>We drew random shocks, kept those where FIFO with fixed retries fails, and ran four policies on each: FIFO, capped exponential backoff, uncapped exponential backoff, and separate queues that serve originals first. The protocol and code were sealed before the run.</p>
+          <details>
+            <summary>Extension results: 48 FIFO-unsafe shocks at r = 35, s = 40, T = 4, 300 steps</summary>
+            <ul class="claims" id="ext-claims"></ul>
+          </details>
+          <details>
+            <summary>What did not work in the extension</summary>
+            <p id="c6"></p>
+            <p>Because no backoff arm recovered, the pending comparison sets a policy that recovers against one that does not.</p>
+          </details>
+        </section>
+      </div>
+
+      <section id="bench" class="bench card" aria-labelledby="bench-title">
+        <h2 id="bench-title">Case bench: one extension shock at r = 35, s = 40, T = 4</h2>
+        <div class="bench-controls">
+          <label for="seed">Shock</label>
+          <select id="seed"></select>
+          <label for="arm-a">Compare</label>
+          <select id="arm-a"></select>
+          <label for="arm-b">against</label>
+          <select id="arm-b"></select>
+        </div>
+        <div class="bench-controls">
+          <button id="play" type="button">Walk the shocks</button>
+          <button id="pause" type="button">Pause</button>
+          <span id="playstate" class="note" aria-live="polite">paused</span>
+        </div>
+        <h3 id="case-title" aria-live="polite"></h3>
+        <div class="scroll-region" role="region" aria-label="Evidence for the selected shock" tabindex="0">
+          <table class="evidence" id="evidence"></table>
+        </div>
+        <p id="compare" class="compare" aria-live="polite"></p>
+        <p class="note">A policy counts as recovered when its mean pending over the last 20 steps is at most twice the no-shock reference for the same seed. Per-shock values come from the validated units file.</p>
+        <p><button id="export" type="button">Export this comparison</button></p>
+        <p class="note">The export is a JSON file with the package version, the data hash and the claim ids. <code>tools/check_export.py</code> checks it against the saved data.</p>
+      </section>
+
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title">Methods, limits and sources</h2>
+        <details>
+          <summary>Methods and setting of the extension</summary>
+          <p id="c9"></p>
+          <p>The primary test was the recovery rate of separate queues, with the Wilson lower bound target fixed in the sealed protocol. The secondary test was a paired sign test on mean pending after the shock, separate queues against uncapped backoff.</p>
+        </details>
+        <details>
+          <summary>Limits of the extension</summary>
+          <ul>
+            <li>This is one reimplemented model, not the authors' code.</li>
+            <li>Every cohort shock was unsafe under FIFO, so the cohort says nothing about shocks FIFO survives.</li>
+            <li>We drew the shock sizes ourselves; the paper does not state its own, and its Figure 2 caption names a different setting than its plotted values.</li>
+            <li>Once originals get strict priority and s is above r, recovery follows almost directly from the arithmetic. The result checks the model and says little on its own about real systems.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Verification of the extension run</summary>
+          <p id="c8"></p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: <a href="https://arxiv.org/abs/2606.00942v2">Characterizing Metastable Faults and Failures</a>, arXiv v2, CC BY 4.0.</li>
+            <li>Model code, analysis and this site: written for this study.</li>
+            <li>Design review method: Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Characterizing Metastable Faults and Failures; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/retry-queue-metastability-study">Source and supplied research evidence</a></p></body>
+</html>

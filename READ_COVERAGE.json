@@ -1,0 +1,25 @@
+{
+  "paper": {"title": "Characterizing Metastable Faults and Failures", "version": "arXiv v2", "url": "https://arxiv.org/abs/2606.00942v2", "pdf_sha256": "d1294d91b436c664391d38509c8975b395564bf6239604cfa5bc9866e6ea6712"},
+  "depth": "express",
+  "sections_read": ["Abstract", "1 Introduction", "2 Background and Motivation (2.1 Nyx Primer, 2.2 The Retry Storm, 2.3 Shortcomings of the Current Approach)", "6 Achieving Metastable Fault Tolerance (Steps 1 to 4)", "9 The Road Ahead"],
+  "pages_total": 19,
+  "pages_read": 7,
+  "pages_read_list": [1, 2, 3, 7, 8, 9, 12],
+  "pages_skimmed": 12,
+  "pages_skimmed_list": [4, 5, 6, 10, 11, 13, 14, 15, 16, 17, 18, 19],
+  "figures_total": 5,
+  "figures_inspected": ["Figure 1 (Nyx listing of retrier and server, from LaTeX)", "Figure 2a goodput (image)", "Figure 2b pending requests (image)", "Figure 3 retry-storm vector field (page image)"],
+  "code": {"repo": "", "commit": "", "license": "", "files_read": [], "note": "Nyx toolkit not released; footnote reads 'Link removed for anonymity'"},
+  "excluded": [
+    {"path": "Sections 3 to 5 (model, faults, failures proofs), pages 4 to 7", "reason": "express depth; formal characterization not needed for the retry-storm reproduction; skimmed only"},
+    {"path": "Section 7 case study oscillating membership and Figure 4, pages 9 to 11", "reason": "different case study from the reproduced result; skimmed"},
+    {"path": "Section 8 Related Work on page 12, References and Appendix, pages 13 to 19 (Figure 5 look-aside cache)", "reason": "skimmed; page 12 read only for Section 9"}
+  ],
+  "open_questions": [
+    "Figure 2 caption says s=35, r=30, T=4, but figure files are named r35_s40_t4 and plotted no-shock goodput is 35 with a safe-shock peak of 40; which setting produced Figure 2?",
+    "Shock magnitude and duration for the safe and unsafe shocks are not stated; the red lines in Figure 2 sit near steps 20 and 36.",
+    "Does a retry carry the identity of its original request, so that the server's ack for a retry removes that request from pending?",
+    "Goodput in Figure 2a is a 10-step moving average of acks received; are acks for retries of already-acked requests counted?",
+    "Is the Nyx toolkit released anywhere under a license?"
+  ]
+}

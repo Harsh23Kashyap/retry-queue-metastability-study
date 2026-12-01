@@ -1,0 +1,20 @@
+{
+ "dev_seeds": [
+  9000,
+  9019
+ ],
+ "units": 20,
+ "fifo_unsafe": 19,
+ "fifo_recovered": 1,
+ "priority_recovered_among_fifo_unsafe": 19,
+ "backoff_recovered_among_fifo_unsafe": 0,
+ "paired_diff_mean_pending_priority_minus_backoff": {
+  "n": 19,
+  "mean": -3261.495100288964,
+  "sd": 239.72159659823174,
+  "min": -3530.762645914397,
+  "max": -2718.9963235294117
+ },
+ "mde_requests": 10.0,
+ "n_needed_paired_power_0.9": 6039
+}
