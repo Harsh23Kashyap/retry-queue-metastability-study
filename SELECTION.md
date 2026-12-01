@@ -4,7 +4,7 @@ Speed-first rule (Harsh, 1 Dec): at most 2 candidates, take the first that passe
 
 ## Candidate 1: Modeling Metastability
 
-- Venue and year: HotNets 2025, DOI https://doi.org/10.1145/3772356.3772426 (the paper on Harsh's workbook).
+- Venue and year: HotNets 2025, DOI https://doi.org/10.1145/3772356.3772426 (the paper on the initial candidate list).
 - Authors (OpenAlex): Ali Farahbakhsh (Cornell), Andreas Haeberlen (UPenn), Qianqian Lu (UPenn), Lorenzo Alvisi (Cornell), Robbert van Renesse (Cornell, 5th of 6), Shir Cohen (Cornell).
 - Open access: no. OpenAlex reports `is_oa: false`, `oa_status: closed`, no repository full text. Not on arXiv under that title (export.arxiv.org title search returned no entry). The ACM DL blocks scripts.
 - Code and license: none found. Data: none needed.
