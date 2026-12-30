@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/retry-queue-metastability-study/favicon.svg">
   <title>Retry storms in a reimplemented model: separate queues against backoff</title>
-  <meta name="description" content="An independent reimplementation of the retry-storm model from Characterizing Metastable Faults and Failures, with an extension that compares separate queues against exponential backoff on 48 FIFO-unsafe shocks.">
-  <script type="module" crossorigin src="/retry-queue-metastability-study/assets/main-BAmzBbXx.js"></script>
-  <link rel="stylesheet" crossorigin href="/retry-queue-metastability-study/assets/main-DB9gRNoM.css">
+  <meta name="description" content="A reimplementation of the retry-storm model from Characterizing Metastable Faults and Failures, comparing separate queues with exponential backoff across 48 FIFO-unsafe shocks.">
+  <script type="module" crossorigin src="/retry-queue-metastability-study/assets/main-B2kyZro-.js"></script>
+  <link rel="stylesheet" crossorigin href="/retry-queue-metastability-study/assets/main-48NxfA5N.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +54,7 @@
           <details>
             <summary>Reproduction: no shock, extra load 5 and extra load 10 at r = 35, s = 40, T = 4</summary>
             <p id="c7"></p>
-            <p>We wrote the model again in plain Python from the paper's listing, because no code was released. We had to choose three things the paper leaves open: a one-step delay each way, an ack that carries the request id, and goodput counted as acks that remove a pending request. Our runs match the order and shape of Figure 2 (no shock and the safe shock stay bounded, the unsafe shock grows without bound), not its exact values, since the paper does not state its shock size. Label: actual local execution, within the tolerance written before the run.</p>
+            <p>I reimplemented the paper's listing in Python because the authors released no code. The listing leaves three details open: a one-step delay in each direction, acknowledgements tied to the request id, and goodput counted only when an acknowledgement removes a pending request. Our runs match the order and shape of Figure 2 (no shock and the safe shock stay bounded, the unsafe shock grows without bound), not its exact values, since the paper does not state its shock size. Label: actual local execution, within the tolerance written before the run.</p>
           </details>
         </section>
 
@@ -131,6 +132,7 @@
   <footer>
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of Characterizing Metastable Faults and Failures; not affiliated with or endorsed by its authors.</p>
+    <p><a href="https://github.com/Harsh23Kashyap/retry-queue-metastability-study">Code and study evidence on GitHub</a></p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/retry-queue-metastability-study">Source and supplied research evidence</a></p></body>
+</body>
 </html>

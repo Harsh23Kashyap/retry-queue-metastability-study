@@ -199,6 +199,7 @@ function wire(): void {
 
 let wired = false;
 async function start(): Promise<void> {
+  status.classList.remove("visually-hidden");
   status.setAttribute("aria-busy", "true");
   status.textContent = "Loading saved results";
   errorBox.hidden = true;
@@ -210,6 +211,7 @@ async function start(): Promise<void> {
     app.setAttribute("data-ready", "");
     status.setAttribute("aria-busy", "false");
     status.textContent = "Saved results loaded";
+    status.classList.add("visually-hidden");
   } catch {
     status.setAttribute("aria-busy", "false");
     status.textContent = "";

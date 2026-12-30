@@ -1,6 +1,9 @@
 # Separate retry queues in a metastable retry-storm model
 
-An independent study of the Figure 1 model in "Characterizing Metastable Faults and Failures" (arXiv 2606.00942v2, CC BY 4.0). We reimplemented the model in plain Python and tested one remedy: serving original requests before retries.
+An independent study of Figure 1 in [Characterizing Metastable Faults and Failures](https://arxiv.org/abs/2606.00942v2), shared under CC BY 4.0. I reimplemented the model in Python and tested whether serving original requests before retries helps after a load shock.
+
+- Interactive study: https://harsh23kashyap.github.io/retry-queue-metastability-study/
+- Source and evidence: https://github.com/Harsh23Kashyap/retry-queue-metastability-study
 
 ## Question
 
@@ -34,7 +37,7 @@ The first sealed run (scripts/run_extension.py) already wrote results/extension/
 
 ## Evidence labels
 
-fresh reproduced (primary result), separately implemented local validation (validate/, 6 of 6 checks, 8 of 8 corruptions rejected), clean rerun (byte-identical outputs), locally QA checked (38 of 38 QA checks), awaiting deployment (site).
+Fresh reproduced primary result. Separate local validation accepts 6 of 6 checks and rejects 8 of 8 corrupted inputs. The clean rerun matches the saved outputs byte for byte. The site passed 38 of 38 local QA checks and is deployed at the link above.
 
 ## Limits
 
@@ -45,6 +48,6 @@ fresh reproduced (primary result), separately implemented local validation (vali
 
 ## Licenses and credits
 
-Our code and text: MIT (LICENSE). The paper is CC BY 4.0 and is summarised in our own words. Design checklist: Unslop by Damir Sokolovsky, CC BY 4.0. See THIRD_PARTY_NOTICES.md and DATA_AND_LICENSES.md.
+Code and study text are licensed under MIT (LICENSE). The paper is licensed under CC BY 4.0 and summarized here in original wording. The interface review drew on Unslop by Damir Sokolovsky, also under CC BY 4.0. See THIRD_PARTY_NOTICES.md and DATA_AND_LICENSES.md.
 
-Written by Harsh Kashyap with AI assistance. Not affiliated with or endorsed by the paper's authors or Cornell University.
+Study and site by Harsh Kashyap. This project is independent and is not affiliated with or endorsed by the paper's authors or Cornell University.

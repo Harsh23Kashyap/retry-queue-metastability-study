@@ -4,7 +4,7 @@
  "claims": [
   {
    "id": "C1",
-   "text": "Serving originals before retries recovered on 48 of 48 shocks that were unsafe under FIFO (Wilson 95% lower bound 0.926).",
+   "text": "Separate queues recovered in all 48 shocks where FIFO failed. The 95% Wilson interval lower bound was 0.926.",
    "display_values": [
     "48",
     "48",
@@ -14,7 +14,7 @@
   },
   {
    "id": "C2",
-   "text": "Mean pending after the shock was lower with separate queues than with uncapped exponential backoff on 48 of 48 units; median paired difference -3,249 requests, mean -3,230, sign test p = 7.1e-15.",
+   "text": "Across 48 of 48 shocks, separate queues left fewer pending requests after the shock than uncapped exponential backoff. The median paired difference was -3,249 requests (mean -3,230, sign-test p = 7.1e-15).",
    "display_values": [
     "48",
     "48",
@@ -25,7 +25,7 @@
   },
   {
    "id": "C3",
-   "text": "FIFO with fixed retries recovered on 0 of 48 units; capped and uncapped exponential backoff each recovered on 0 of 48.",
+   "text": "FIFO with fixed retries recovered on 0 of 48 units. Capped and uncapped exponential backoff also recovered on 0 of 48.",
    "display_values": [
     "0",
     "48",
@@ -35,7 +35,7 @@
   },
   {
    "id": "C4",
-   "text": "Median mean pending from shock end to step 299 was 3,883 under FIFO, 3,356 under both backoff arms and 109 under separate queues.",
+   "text": "Across shocks, the median mean pending from shock end through step 299 was 3,883 with FIFO, 3,356 with either backoff policy and 109 with separate queues.",
    "display_values": [
     "3,883",
     "3,356",
@@ -45,7 +45,7 @@
   },
   {
    "id": "C5",
-   "text": "Under separate queues the median share of served items that were originals in the 50 steps after the shock was 1.0 (threshold 0.79), and median useful acks per step were 36.2 (threshold 31.5).",
+   "text": "In the first 50 steps after the shock, separate queues served originals for a median share of 1.0 (threshold 0.79). Median useful acknowledgements per step were 36.2 (threshold 31.5).",
    "display_values": [
     "50",
     "1.0",
@@ -56,7 +56,7 @@
   },
   {
    "id": "C6",
-   "text": "Capped and uncapped backoff produced identical outputs on 48 of 48 units, so the latency comparator never recovered and the cause is not investigated.",
+   "text": "Capped and uncapped backoff produced identical outputs on 48 of 48 units. Neither policy recovered, so the cause remains uninvestigated.",
    "display_values": [
     "48",
     "48"
@@ -64,7 +64,7 @@
   },
   {
    "id": "C7",
-   "text": "With no shock the reimplemented model gives goodput 35 and pending 70; extra load 5 is safe and extra load 10 is unsafe, with pending 1,425 at step 99.",
+   "text": "With no shock, the reimplemented model settles at goodput 35 and 70 pending requests. Extra load 5 is safe. Extra load 10 is unsafe, with 1,425 pending at step 99.",
    "display_values": [
     "35",
     "70",
@@ -76,7 +76,7 @@
   },
   {
    "id": "C8",
-   "text": "A clean rerun reproduced analysis.json and units.jsonl byte for byte, and an independent validator passed 6 of 6 checks and rejected 8 of 8 corruptions.",
+   "text": "The clean rerun matched analysis.json and units.jsonl byte for byte. The independent validator passed 6 of 6 checks and rejected 8 of 8 corruptions.",
    "display_values": [
     "6",
     "6",
@@ -86,7 +86,7 @@
   },
   {
    "id": "C9",
-   "text": "Setting: r = 35, s = 40, T = 4, 300 steps, seeds 1 to 48, shock extra load 10 to 40 per step for 8 to 24 steps starting at step 20.",
+   "text": "The extension used r = 35 new requests per step, s = 40 served per step and timeout T = 4 over 300 steps. Seeds 1 to 48 received shocks of 10 to 40 extra requests per step for 8 to 24 steps, starting at step 20.",
    "display_values": [
     "35",
     "40",
@@ -1976,5 +1976,5 @@
    }
   }
  ],
- "data_sha256": "05720e7fbdefb793eedcad5a0f3dc8df472a739dcf5952db45dcde083ff0d9fc"
+ "data_sha256": "aed9f84767d625a6273ea479422f15c1071b6220f2d6bb2d3aaf2300cace262a"
 }

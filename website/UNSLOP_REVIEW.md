@@ -29,3 +29,9 @@ The headline, the backlog ladder and the step-range signature name this study's 
 ## QA
 
 First run: 35 passed, 3 failed (reduced-motion play button still shown because a display rule overrode `hidden`; layout shift 0.115 and 0.114 in Lighthouse). Report kept in qa/history/. Second run after the fixes: 38 passed, 0 failed.
+
+## Current review (2026-12-30)
+
+The desktop, phone, tablet, enlarged-text and interaction screenshots were recaptured from the current build. The old screenshots showed an earlier footer. The current site and README contain no AI-tool authorship credit. The visible "Saved results loaded" line is now a polite live status for assistive technology and is clipped from the visual layout after the data loads. A base-aware SVG favicon now loads on the site and the custom 404.
+
+Browser checks covered 320, 390, 650, 768, 1000 and 1440 px widths, seed and policy changes, the reproduction disclosure, comparison export, reduced motion and a 250% text-size pass. No horizontal page overflow or page errors appeared. Axe found no WCAG 2.1 A/AA violations. Its color-contrast rule stayed incomplete for SVG/gradient-like content, so this remains a manual review item rather than a pass claim. The local preview server falls back to the home page for unknown paths; the custom 404 source was captured directly, and hosted 404 behavior still needs a post-publication check.
