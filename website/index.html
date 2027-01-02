@@ -23,11 +23,15 @@
     <div id="app" hidden>
       <section class="lead" aria-labelledby="question">
         <div class="lead-text">
-          <h1 id="question">After a load spike ends, does serving originals before retries clear the backlog that FIFO cannot?</h1>
-          <h2 class="setting">Extension finding: 48 FIFO-unsafe shocks at r = 35, s = 40, T = 4</h2>
-          <p class="finding" id="finding"></p>
-          <p class="control" id="control"></p>
-          <p class="actions"><a class="button" href="#bench">Pick a shock and compare policies</a></p>
+          <h1 id="question">Which retry policy clears the backlog?</h1>
+          <p>Prioritizing original requests recovered in <strong>48 of 48 simulated load spikes</strong>. FIFO and both tested backoff policies recovered in none.</p>
+          <p class="actions"><a class="button" href="#bench">Compare policies on a saved load spike</a></p>
+          <details>
+            <summary>Recovery criterion and controls</summary>
+            <h2 class="setting">48 FIFO-unsafe spikes at r = 35, s = 40, T = 4</h2>
+            <p class="finding" id="finding"></p>
+            <p class="control" id="control"></p>
+          </details>
         </div>
         <aside class="saved card" aria-labelledby="saved-title">
           <h2 id="saved-title">Saved example</h2>
@@ -71,7 +75,7 @@
         </section>
       </div>
 
-      <section id="bench" class="bench card" aria-labelledby="bench-title">
+      <section id="bench" tabindex="-1" class="bench card" aria-labelledby="bench-title">
         <h2 id="bench-title">Case bench: one extension shock at r = 35, s = 40, T = 4</h2>
         <div class="bench-controls">
           <label for="seed">Shock</label>
